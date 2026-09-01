@@ -1,5 +1,6 @@
 CREATE TABLE usuarios (
     id SERIAL PRIMARY KEY,
+    uuid UUID DEFAULT gen_random_uuid(),
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     senha VARCHAR(100) NOT NULL
@@ -7,6 +8,7 @@ CREATE TABLE usuarios (
 
 CREATE TABLE jogos (
     id SERIAL PRIMARY KEY,
+    uuid UUID DEFAULT gen_random_uuid(),
     usuario_id INTEGER NOT NULL,
     nome VARCHAR(100) NOT NULL,
     genero VARCHAR(50),
@@ -20,6 +22,7 @@ CREATE TABLE jogos (
 
 CREATE TABLE wishlist (
     id SERIAL PRIMARY KEY,
+    uuid UUID DEFAULT gen_random_uuid(),
     usuario_id INTEGER NOT NULL,
     nome VARCHAR(100) NOT NULL,
     plataforma VARCHAR(50),
