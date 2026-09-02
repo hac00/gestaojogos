@@ -13,10 +13,10 @@ import org.springframework.context.annotation.Bean;
 
 @OpenAPIDefinition(
 		info = @Info(
-				title = "API Exemplo",
+				title = "API de Gestão de Jogos",
 				version = "1.0",
-				description = "Documentacao da API Exemplo",
-				contact = @Contact(name = "Suporte", email = "suporte@exemplo.com")
+				description = "Documentação da API para gerenciamento de acervo de jogos e usuários",
+				contact = @Contact(name = "Suporte Gestão de Jogos", email = "suporte@gestaojogos.com")
 		)
 )
 
@@ -26,12 +26,5 @@ public class GestaojogosApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(GestaojogosApplication.class, args);
 	}
-	/*@Bean
-	public CommandLineRunner demo(JogoRepository repository){
-		return (args) -> {
-			Usuario u = new Usuario();
-			u.setId(1L);
-			repository.save(new Jogo("Teste", "Gen", "Plat", u));
-		};
-	}*/
+
 }
