@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import br.csi.gestaojogos.infra.security.TokenServiceJWT;
+import org.springframework.security.core.userdetails.User;
 
 @RestController
 @RequestMapping("/login")
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AutenticacaoController {
 
     private final AuthenticationManager manager;
+    private final TokenServiceJWT tokenServiceJWT;
 
     @PostMapping
     @Operation(summary = "Efetuar login", description = "Autentica o usuário pelo e-mail e senha")
@@ -26,7 +29,10 @@ public class AutenticacaoController {
         try {
             Authentication autenticado = new UsernamePasswordAuthenticationToken(dados.email(), dados.senha());
             Authentication at = manager.authenticate(autenticado);
-            return ResponseEntity.ok().body(at.getPrincipal());
+            //return ResponseEntity.ok().body(at.getPrincipal());
+            User user = (User) at.getPrincipal();
+            String token = this.tokenServiceJWT.gerarToken(user);
+            return ResponseEntity.ok().body(new DadosTokenJWT(token));
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.badRequest().body(e.getMessage());
@@ -34,4 +40,5 @@ public class AutenticacaoController {
     }
 
     private record DadosAutenticacao(String email, String senha) { }
+    private record DadosTokenJWT(String token) { }
 }
