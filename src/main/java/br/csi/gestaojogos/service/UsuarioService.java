@@ -28,11 +28,11 @@ public class UsuarioService {
     }
 
     public DadosUsuario getUsuario(Long id) {
-        return this.repository.findById(id).map(DadosUsuario::new).orElse(null);
+        return this.repository.findById(id).map(DadosUsuario::new).orElseThrow();
     }
 
     public DadosUsuario getUsuarioUUID(UUID uuid){
-        return this.repository.findByUuid(uuid).map(DadosUsuario::new).orElse(null);
+        return this.repository.findByUuid(uuid).map(DadosUsuario::new).orElseThrow();
     }
 
     public void excluir(Long id) {
@@ -45,7 +45,7 @@ public class UsuarioService {
     }
 
     public void atualizar(Usuario usuario) {
-        Usuario u = this.repository.getReferenceById(usuario.getId());
+        Usuario u = this.repository.findById(usuario.getId()).orElseThrow();
         u.setNome(usuario.getNome());
         u.setEmail(usuario.getEmail());
         u.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));

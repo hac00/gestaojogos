@@ -38,7 +38,7 @@ public class JogoService {
     }
 
     public Jogo getJogo(Long id) {
-        return this.repository.findById(id).orElse(null);
+        return this.repository.findById(id).orElseThrow();
     }
 
     public void excluir(Long id) {
@@ -47,7 +47,7 @@ public class JogoService {
 
     public void atualizar(Jogo jogo) {
         validarJogo(jogo);
-        Jogo j = this.repository.getReferenceById(jogo.getId());
+        Jogo j = this.repository.findById(jogo.getId()).orElseThrow();
         j.setNome(jogo.getNome());
         j.setGenero(jogo.getGenero());
         j.setPlataforma(jogo.getPlataforma());
@@ -86,7 +86,7 @@ public class JogoService {
     }
 
     public Jogo getJogoUUID(UUID uuid) {
-        return this.repository.findByUuid(uuid).orElse(null);
+        return this.repository.findByUuid(uuid).orElseThrow();
     }
 
     @Transactional
