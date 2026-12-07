@@ -1,9 +1,11 @@
 package br.csi.gestaojogos.service;
 
+import br.csi.gestaojogos.model.DadosUsuario;
 import br.csi.gestaojogos.model.Usuario;
 import br.csi.gestaojogos.model.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +18,21 @@ public class UsuarioService {
     private final UsuarioRepository repository;
 
     public void salvar(Usuario usuario) {
+        // Criptografa a senha do usuário ANTES de salvar
+        usuario.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));
         this.repository.save(usuario);
     }
 
-    public List<Usuario> listar() {
-        return this.repository.findAll();
+    public List<DadosUsuario> listar() {
+        return this.repository.findAll().stream().map(DadosUsuario::new).toList();
     }
 
-    public Usuario getUsuario(Long id) {
-        return this.repository.findById(id).orElse(null);
+    public DadosUsuario getUsuario(Long id) {
+        return this.repository.findById(id).map(DadosUsuario::new).orElse(null);
     }
 
-    public Usuario getUsuarioUUID(UUID uuid){
-        return this.repository.findByUuid(uuid).orElse(null);
+    public DadosUsuario getUsuarioUUID(UUID uuid){
+        return this.repository.findByUuid(uuid).map(DadosUsuario::new).orElse(null);
     }
 
     public void excluir(Long id) {
@@ -44,7 +48,8 @@ public class UsuarioService {
         Usuario u = this.repository.getReferenceById(usuario.getId());
         u.setNome(usuario.getNome());
         u.setEmail(usuario.getEmail());
-        u.setSenha(usuario.getSenha());
+        u.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));
+        u.setPermissao(usuario.getPermissao());
         this.repository.save(u);
     }
 
@@ -53,7 +58,8 @@ public class UsuarioService {
         if (u != null){
             u.setNome(usuario.getNome());
             u.setEmail(usuario.getEmail());
-            u.setSenha(usuario.getSenha());
+            u.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));
+            u.setPermissao(usuario.getPermissao());
             this.repository.save(u);
         }
     }

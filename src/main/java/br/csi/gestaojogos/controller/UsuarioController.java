@@ -1,6 +1,7 @@
 package br.csi.gestaojogos.controller;
 
 
+import br.csi.gestaojogos.model.DadosUsuario;
 import br.csi.gestaojogos.model.Usuario;
 import br.csi.gestaojogos.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -25,13 +26,13 @@ public class UsuarioController {
 
     @GetMapping("/listar")
     @Operation(summary = "Listar usuários", description = "Retorna a lista de todos os usuários cadastrados")
-    public List<Usuario> listar() {
+    public List<DadosUsuario> listar() {
         return this.service.listar();
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar usuário por ID", description = "Retorna um único usuário correspondente ao ID numérico")
-    public Usuario usuario(@PathVariable Long id) {
+    public DadosUsuario usuario(@PathVariable Long id) {
         return this.service.getUsuario(id);
     }
 
@@ -39,10 +40,10 @@ public class UsuarioController {
     @Operation(summary = "Buscar usuário por UUID", description = "Retorna um único usuário correspondente ao UUID fornecido")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Usuário encontrado",
-                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Usuario.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = DadosUsuario.class))),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content)
     })
-    public Usuario usuarioUuid(@PathVariable UUID uuid) {
+    public DadosUsuario usuarioUuid(@PathVariable UUID uuid) {
         return this.service.getUsuarioUUID(uuid);
     }
 

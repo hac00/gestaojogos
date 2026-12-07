@@ -1,5 +1,6 @@
 package br.csi.gestaojogos.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,6 +35,10 @@ public class Usuario {
     private String email;
 
     @NonNull
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Schema(description = "Senha do usuário", example = "123456")
     private String senha;
+
+    @Schema(description = "Permissão do usuário", example = "ROLE_USER")
+    private String permissao;
 }
