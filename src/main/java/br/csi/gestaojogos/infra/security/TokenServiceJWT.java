@@ -5,6 +5,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Service;
+import com.auth0.jwt.exceptions.JWTVerificationException;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -29,6 +30,19 @@ public class TokenServiceJWT {
 
     private Instant dataExpiracao() {
         return LocalDateTime.now().plusHours(2).toInstant(ZoneOffset.of("-03:00"));
+    }
+
+    public String getSubject(String token) {
+        try {
+            Algorithm algorithm = Algorithm.HMAC256("POO2");
+            return JWT.require(algorithm)
+                    .withIssuer("API Gestao de Jogos")
+                    .build()
+                    .verify(token)
+                    .getSubject();
+        } catch (JWTVerificationException e) {
+            throw new RuntimeException("Token inválido ou expirado");
+        }
     }
 
 }
