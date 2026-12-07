@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,21 +58,21 @@ public class JogoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
     @Transactional
-    public ResponseEntity<Jogo> salvar(@RequestBody Jogo jogo, UriComponentsBuilder uriBuilder) {
+    public ResponseEntity<Jogo> salvar(@RequestBody @Valid Jogo jogo, UriComponentsBuilder uriBuilder) {
         this.service.salvar(jogo);
         URI uri = uriBuilder.path("/jogo/{id}").buildAndExpand(jogo.getId()).toUri();
         return ResponseEntity.created(uri).body(jogo);
     }
 
     @PutMapping
-    public ResponseEntity<Jogo> atualizar(@RequestBody Jogo jogo) {
+    public ResponseEntity<Jogo> atualizar(@RequestBody @Valid Jogo jogo) {
         this.service.atualizar(jogo);
         return ResponseEntity.ok(this.service.getJogo(jogo.getId()));
     }
 
     @PutMapping("/uuid")
     @Operation(summary = "Atualizar jogo por ID", description = "Atualiza um jogo buscando pelo ID numérico")
-    public ResponseEntity<Jogo> atualizarUUID(@RequestBody Jogo jogo) {
+    public ResponseEntity<Jogo> atualizarUUID(@RequestBody @Valid Jogo jogo) {
         this.service.atualizarUUID(jogo);
         return ResponseEntity.ok(this.service.getJogoUUID(jogo.getUuid()));
     }

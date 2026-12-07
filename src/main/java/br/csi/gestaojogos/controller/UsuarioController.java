@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -59,7 +60,7 @@ public class UsuarioController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
     @Transactional
-    public ResponseEntity<DadosUsuario> salvar(@RequestBody Usuario usuario, UriComponentsBuilder uriBuilder) {
+    public ResponseEntity<DadosUsuario> salvar(@RequestBody @Valid Usuario usuario, UriComponentsBuilder uriBuilder) {
         this.service.salvar(usuario);
         URI uri = uriBuilder.path("/usuario/{id}").buildAndExpand(usuario.getId()).toUri();
         return ResponseEntity.created(uri).body(new DadosUsuario(usuario));
@@ -67,14 +68,14 @@ public class UsuarioController {
 
     @PutMapping
     @Operation(summary = "Atualizar usuário por ID", description = "Atualiza os dados de um usuário buscando pelo ID numérico")
-    public ResponseEntity<DadosUsuario> atualizar(@RequestBody Usuario usuario) {
+    public ResponseEntity<DadosUsuario> atualizar(@RequestBody @Valid Usuario usuario) {
         this.service.atualizar(usuario);
         return ResponseEntity.ok(this.service.getUsuario(usuario.getId()));
     }
 
     @PutMapping("/uuid")
     @Operation(summary = "Atualizar usuário por UUID", description = "Atualiza os dados de um usuário existente buscando pelo UUID")
-    public ResponseEntity<DadosUsuario> atualizarUUID(@RequestBody Usuario usuario) {
+    public ResponseEntity<DadosUsuario> atualizarUUID(@RequestBody @Valid Usuario usuario) {
         this.service.atualizarUUID(usuario);
         return ResponseEntity.ok(this.service.getUsuarioUUID(usuario.getUuid()));
     }

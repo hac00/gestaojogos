@@ -7,6 +7,8 @@ import org.hibernate.annotations.UuidGenerator;
 
 import java.util.UUID;
 
+import jakarta.validation.constraints.*;
+
 @Entity
 @Table(name = "jogos")
 @Getter
@@ -24,16 +26,21 @@ public class Jogo {
     private UUID uuid;
     @NonNull
     @Schema(description = "Nome do jogo", example = "The Last of Us Part I")
+    @NotBlank
     private String nome;
     @NonNull
     @Schema(description = "Gênero do jogo", example = "Ação/Aventura")
+    @NotBlank
     private String genero;
     @NonNull
     @Schema(description = "Plataforma onde o jogo é jogado", example = "PS5")
+    @NotBlank
     private String plataforma;
     @Schema(description = "Horas jogadas", example = "30.5")
+    @PositiveOrZero
     private double horas;
     @Schema(description = "Nota atribuída ao jogo (0 a 10)", example = "10")
+    @Min(0) @Max(10)
     private int nota;
     @Schema(description = "Indica se o usuário está jogando no momento", example = "false")
     private boolean jogando;
@@ -43,6 +50,7 @@ public class Jogo {
     @JoinColumn(name = "usuario_id", nullable = false)
     @NonNull
     @Schema(description = "Usuário proprietário jogo")
+    @NotNull
     private Usuario usuario;
 
 }

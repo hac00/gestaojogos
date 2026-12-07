@@ -8,6 +8,8 @@ import org.hibernate.annotations.UuidGenerator;
 
 import java.util.UUID;
 
+import jakarta.validation.constraints.*;
+
 @Entity
 @Table(name = "usuarios")
 @Getter
@@ -28,17 +30,21 @@ public class Usuario {
 
     @NonNull
     @Schema(description = "Nome completo do usuário", example = "João Silva")
+    @NotBlank
     private String nome;
 
     @NonNull
     @Schema(description = "E-mail do usuário", example = "joao@email.com")
+    @NotBlank @Email
     private String email;
 
     @NonNull
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Schema(description = "Senha do usuário", example = "123456")
+    @NotBlank @Size(min = 4)
     private String senha;
 
     @Schema(description = "Permissão do usuário", example = "ROLE_USER")
+    @Pattern(regexp = "ROLE_ADMIN|ROLE_USER")
     private String permissao;
 }

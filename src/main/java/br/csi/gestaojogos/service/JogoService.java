@@ -16,20 +16,7 @@ public class JogoService {
 
     private final JogoRepository repository;
 
-    public void validarJogo(Jogo j) {
-        if (j.getNome() == null || j.getNome().trim().isEmpty()) {
-            throw new IllegalArgumentException("O nome do jogo é obrigatório.");
-        }
-        if (j.getHoras() < 0) {
-            throw new IllegalArgumentException("A quantidade de horas não pode ser negativa.");
-        }
-        if (j.getNota() < 0 || j.getNota() > 10) {
-            throw new IllegalArgumentException("A nota precisa estar estritamente entre 0 e 10.");
-        }
-    }
-
     public void salvar(Jogo j) {
-        validarJogo(j);
         this.repository.save(j);
     }
 
@@ -46,7 +33,6 @@ public class JogoService {
     }
 
     public void atualizar(Jogo jogo) {
-        validarJogo(jogo);
         Jogo j = this.repository.findById(jogo.getId()).orElseThrow();
         j.setNome(jogo.getNome());
         j.setGenero(jogo.getGenero());
@@ -95,7 +81,6 @@ public class JogoService {
     }
 
     public void atualizarUUID(Jogo jogo) {
-        validarJogo(jogo);
         Jogo j = this.repository.findByUuid(jogo.getUuid()).orElse(null);
         if (j != null) {
             j.setNome(jogo.getNome());
