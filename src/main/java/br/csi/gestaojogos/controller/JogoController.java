@@ -8,9 +8,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -52,30 +56,37 @@ public class JogoController {
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = Jogo.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public void salvar(@RequestBody Jogo jogo) {
+    @Transactional
+    public ResponseEntity<Jogo> salvar(@RequestBody Jogo jogo, UriComponentsBuilder uriBuilder) {
         this.service.salvar(jogo);
+        URI uri = uriBuilder.path("/jogo/{id}").buildAndExpand(jogo.getId()).toUri();
+        return ResponseEntity.created(uri).body(jogo);
     }
 
     @PutMapping
-    public void atualizar(@RequestBody Jogo jogo) {
+    public ResponseEntity<Jogo> atualizar(@RequestBody Jogo jogo) {
         this.service.atualizar(jogo);
+        return ResponseEntity.ok(this.service.getJogo(jogo.getId()));
     }
 
     @PutMapping("/uuid")
     @Operation(summary = "Atualizar jogo por ID", description = "Atualiza um jogo buscando pelo ID numérico")
-    public void atualizarUUID(@RequestBody Jogo jogo) {
+    public ResponseEntity<Jogo> atualizarUUID(@RequestBody Jogo jogo) {
         this.service.atualizarUUID(jogo);
+        return ResponseEntity.ok(this.service.getJogoUUID(jogo.getUuid()));
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Deletar jogo por ID", description = "Remove o jogo pelo ID numérico")
-    public void deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
         this.service.excluir(id);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/uuid/{uuid}")
     @Operation(summary = "Deletar jogo por UUID", description = "Remove o jogo pelo UUID")
-    public void deletarUUID(@PathVariable UUID uuid) {
+    public ResponseEntity<Void> deletarUUID(@PathVariable UUID uuid) {
         this.service.deletarUUID(uuid);
+        return ResponseEntity.noContent().build();
     }
 }

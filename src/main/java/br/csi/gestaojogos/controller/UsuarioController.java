@@ -10,9 +10,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -54,32 +58,38 @@ public class UsuarioController {
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = Usuario.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos fornecidos", content = @Content)
     })
-    public void salvar(@RequestBody Usuario usuario) {
+    @Transactional
+    public ResponseEntity<DadosUsuario> salvar(@RequestBody Usuario usuario, UriComponentsBuilder uriBuilder) {
         this.service.salvar(usuario);
+        URI uri = uriBuilder.path("/usuario/{id}").buildAndExpand(usuario.getId()).toUri();
+        return ResponseEntity.created(uri).body(new DadosUsuario(usuario));
     }
 
     @PutMapping
     @Operation(summary = "Atualizar usuário por ID", description = "Atualiza os dados de um usuário buscando pelo ID numérico")
-
-    public void atualizar(@RequestBody Usuario usuario) {
+    public ResponseEntity<DadosUsuario> atualizar(@RequestBody Usuario usuario) {
         this.service.atualizar(usuario);
+        return ResponseEntity.ok(this.service.getUsuario(usuario.getId()));
     }
 
     @PutMapping("/uuid")
     @Operation(summary = "Atualizar usuário por UUID", description = "Atualiza os dados de um usuário existente buscando pelo UUID")
-    public void atualizarUUID(@RequestBody Usuario usuario) {
+    public ResponseEntity<DadosUsuario> atualizarUUID(@RequestBody Usuario usuario) {
         this.service.atualizarUUID(usuario);
+        return ResponseEntity.ok(this.service.getUsuarioUUID(usuario.getUuid()));
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Deletar usuário por ID", description = "Remove o usuário pelo ID numérico")
-    public void deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
         this.service.excluir(id);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/uuid/{uuid}")
     @Operation(summary = "Deletar usuário por UUID", description = "Remove o usuário pelo UUID")
-    public void deletarUUID(@PathVariable UUID uuid) {
+    public ResponseEntity<Void> deletarUUID(@PathVariable UUID uuid) {
         this.service.deletarUUID(uuid);
+        return ResponseEntity.noContent().build();
     }
 }
