@@ -49,7 +49,7 @@ public class UsuarioService {
         u.setNome(usuario.getNome());
         u.setEmail(usuario.getEmail());
         u.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));
-        u.setPermissao(usuario.getPermissao());
+        if (usuario.getPermissao() != null) { u.setPermissao(usuario.getPermissao()); }
         this.repository.save(u);
     }
 
@@ -59,7 +59,7 @@ public class UsuarioService {
             u.setNome(usuario.getNome());
             u.setEmail(usuario.getEmail());
             u.setSenha(new BCryptPasswordEncoder().encode(usuario.getSenha()));
-            u.setPermissao(usuario.getPermissao());
+            if (usuario.getPermissao() != null) { u.setPermissao(usuario.getPermissao()); }
             this.repository.save(u);
         }
     }
