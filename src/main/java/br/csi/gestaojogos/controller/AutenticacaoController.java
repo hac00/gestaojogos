@@ -29,7 +29,6 @@ public class AutenticacaoController {
         try {
             Authentication autenticado = new UsernamePasswordAuthenticationToken(dados.email(), dados.senha());
             Authentication at = manager.authenticate(autenticado);
-            //return ResponseEntity.ok().body(at.getPrincipal());
             User user = (User) at.getPrincipal();
             String token = this.tokenServiceJWT.gerarToken(user);
             return ResponseEntity.ok().body(new DadosTokenJWT(token));
