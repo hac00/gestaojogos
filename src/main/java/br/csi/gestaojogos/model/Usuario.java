@@ -1,11 +1,13 @@
 package br.csi.gestaojogos.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.validation.constraints.*;
@@ -47,4 +49,8 @@ public class Usuario {
     @Schema(description = "Permissão do usuário", example = "ROLE_USER")
     @Pattern(regexp = "ROLE_ADMIN|ROLE_USER")
     private String permissao;
+
+    @OneToMany(mappedBy = "usuario")
+    @JsonIgnore
+    private List<Jogo> jogos;
 }
