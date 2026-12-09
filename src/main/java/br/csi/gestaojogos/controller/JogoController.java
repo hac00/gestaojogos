@@ -1,6 +1,7 @@
 package br.csi.gestaojogos.controller;
 
 import br.csi.gestaojogos.model.Jogo;
+import br.csi.gestaojogos.model.ResumoUsuario;
 import br.csi.gestaojogos.service.JogoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -31,6 +32,12 @@ public class JogoController {
     @Operation(summary = "Listar jogos", description = "Retorna a lista de todos os jogos cadastrados")
     public List<Jogo> listar() {
         return this.service.listar();
+    }
+
+    @GetMapping("/resumo/{usuarioId}")
+    @Operation(summary = "Resumo do usuário", description = "Retorna o total de jogos e de horas jogadas de um usuário")
+    public ResumoUsuario resumo(@PathVariable Long usuarioId) {
+        return this.service.resumoPorUsuario(usuarioId);
     }
 
     @GetMapping("/{id}")

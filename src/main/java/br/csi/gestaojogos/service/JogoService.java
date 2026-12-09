@@ -3,11 +3,13 @@ package br.csi.gestaojogos.service;
 import br.csi.gestaojogos.model.Estatisticas;
 import br.csi.gestaojogos.model.Jogo;
 import br.csi.gestaojogos.model.JogoRepository;
+import br.csi.gestaojogos.model.ResumoUsuario;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
@@ -92,6 +94,14 @@ public class JogoService {
             j.setCapa(jogo.getCapa());
             this.repository.save(j);
         }
+    }
+
+    public ResumoUsuario resumoPorUsuario(Long usuarioId) {
+        ResumoUsuario resumo = this.repository.resumoPorUsuario(usuarioId);
+        if (resumo == null) {
+            throw new NoSuchElementException();
+        }
+        return resumo;
     }
 
 }
